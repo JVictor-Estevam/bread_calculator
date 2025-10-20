@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1>🥖Pizza/Bread calculator🍕</h1>
+    <div class="hydration">
+      <h2>Selecione a hidratação desejada</h2>
+      <!-- 60%  -->
+      <input type="radio" id="60" name="hydration-percentage" value="60" />
+      <label for="60"
+        >60% (firme, fácil de manusear, textura crocante e "dura")</label
+      >
+      <br />
+      <!-- 75% -->
+      <input type="radio" id="75" name="hydration-percentage" value="75" />
+      <label for="75"
+        >75% (grudenta, média-difícil de manusear, crocante e macia)</label
+      >
+      <br />
+      <!-- 85% -->
+      <input type="radio" id="85" name="hydration-percentage" value="85" />
+      <label for="85"
+        >85% (altamente grudenta, difícil de manusear, crocante e altamente
+        macia)</label
+      >
+      <br />
+    </div>
+    <div class="weight">
+      <input
+        type="text"
+        name="weight"
+        id="weight"
+        placeholder="Massa desejada (g)"
+      />
+      <br />
+      <button class="calcular">Calcular</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
