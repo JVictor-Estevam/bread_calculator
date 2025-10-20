@@ -3,42 +3,119 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Pizza/Bread Calculator</title>
     <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="pizza.png" />
   </head>
   <body>
-    <h1>🥖Pizza/Bread calculator🍕</h1>
-    <div class="hydration">
-      <h2>Selecione a hidratação desejada</h2>
-      <!-- 60%  -->
-      <input type="radio" id="60" name="hydration-percentage" value="60" />
-      <label for="60"
-        >60% (firme, fácil de manusear, textura crocante e "dura")</label
-      >
-      <br />
-      <!-- 75% -->
-      <input type="radio" id="75" name="hydration-percentage" value="75" />
-      <label for="75"
-        >75% (grudenta, média-difícil de manusear, crocante e macia)</label
-      >
-      <br />
-      <!-- 85% -->
-      <input type="radio" id="85" name="hydration-percentage" value="85" />
-      <label for="85"
-        >85% (altamente grudenta, difícil de manusear, crocante e altamente
-        macia)</label
-      >
-      <br />
-    </div>
-    <div class="weight">
-      <input
-        type="text"
-        name="weight"
-        id="weight"
-        placeholder="Massa desejada (g)"
-      />
-      <br />
-      <button class="calcular">Calcular</button>
+    <h1>🥖 Calculadora de Pizza/Pão🍕</h1>
+    <div class="container">
+      <div class="panel hydration">
+        <h2 class="panel-title">Selecione a hidratação desejada</h2>
+        <div class="hydration-options">
+          <label class="hydration-option" for="60">
+            <input
+              type="radio"
+              id="60"
+              name="hydration-percentage"
+              value="60"
+            />
+            <div class="option-content">
+              <span class="percent">60%</span>
+              <span class="desc"
+                >(firme, fácil de manusear, textura crocante e "dura")</span
+              >
+            </div>
+          </label>
+          <label class="hydration-option" for="75">
+            <input
+              type="radio"
+              id="75"
+              name="hydration-percentage"
+              value="75"
+            />
+            <div class="option-content">
+              <span class="percent">75%</span>
+              <span class="desc"
+                >(grudenta, média-difícil de manusear, crocante e macia)</span
+              >
+            </div>
+          </label>
+          <label class="hydration-option" for="85">
+            <input
+              type="radio"
+              id="85"
+              name="hydration-percentage"
+              value="85"
+            />
+            <div class="option-content">
+              <span class="percent">85%</span>
+              <span class="desc"
+                >(altamente grudenta, difícil de manusear, crocante e altamente
+                macia)</span
+              >
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="weight">
+        <input
+          type="number"
+          inputmode="decimal"
+          name="weight"
+          id="weight"
+          placeholder="Massa desejada (g)"
+          aria-label="Massa desejada em gramas"
+        />
+        <button
+          class="calcular"
+          id="btn-calcular"
+          aria-label="Calcular ingredientes"
+        >
+          Calcular
+        </button>
+      </div>
+
+      <div
+        id="error"
+        class="error"
+        role="alert"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <div id="results" class="results" hidden>
+        <h3>Ingredientes</h3>
+        <div class="result-row">
+          <span class="result-label">Farinha:</span>
+          <span id="resultado-farinha" class="result-value">0 g</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Água:</span>
+          <span id="resultado-agua" class="result-value">0 g</span>
+        </div>
+        <div class="yeast">
+          <h4>Fermento biológico seco instantâneo (sobre a farinha)</h4>
+          <div class="result-row">
+            <span class="result-label">Fermentação longa (24–72h):</span>
+            <span id="yeast-long" class="result-value">0–0 g</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Fermentação média (8–12h):</span>
+            <span id="yeast-medium" class="result-value">0–0 g</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Fermentação curta (2–4h):</span>
+            <span id="yeast-short" class="result-value">0–0 g</span>
+          </div>
+        </div>
+      </div>
     </div>
     <script src="script.js"></script>
   </body>
